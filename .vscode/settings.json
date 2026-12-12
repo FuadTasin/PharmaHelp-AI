@@ -1,0 +1,7 @@
+{
+    "python.analysis.extraPaths": ["./Backend"],
+    "python.defaultInterpreterPath": "${workspaceFolder}/Backend/.venv/bin/python",
+    "python.analysis.autoImportCompletions": true,
+    "json.schemaDownload.enable": true,
+    "css.lint.unknownAtRules": "ignore",
+  }

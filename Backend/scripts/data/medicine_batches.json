@@ -1,0 +1,134 @@
+[
+    {
+      "batch_no": "SQ-2026-101",
+      "brand_name": "Seclo 20mg",
+      "generic_name": "Omeprazole 20mg",
+      "supplier_name": "Square Pharma",
+      "stock_quantity": 90,
+      "usl_30d": "420.00",
+      "cuc_bdt": "48.00",
+      "puc_bdt": "44.00",
+      "expiry_date": "2028-04-15"
+    },
+    {
+      "batch_no": "BX-2026-204",
+      "brand_name": "Napa Extend 665mg",
+      "generic_name": "Paracetamol 665mg",
+      "supplier_name": "Beximco Pharma",
+      "stock_quantity": 120,
+      "usl_30d": "600.00",
+      "cuc_bdt": "22.50",
+      "puc_bdt": "20.00",
+      "expiry_date": "2028-06-30"
+    },
+    {
+      "batch_no": "IN-2026-309",
+      "brand_name": "Sergel 20mg",
+      "generic_name": "Esomeprazole 20mg",
+      "supplier_name": "Healthcare Pharma",
+      "stock_quantity": 65,
+      "usl_30d": "300.00",
+      "cuc_bdt": "55.00",
+      "puc_bdt": "55.00",
+      "expiry_date": "2027-11-20"
+    },
+    {
+      "batch_no": "RN-2026-412",
+      "brand_name": "Maxpro 20mg",
+      "generic_name": "Esomeprazole 20mg",
+      "supplier_name": "Renata Limited",
+      "stock_quantity": 450,
+      "usl_30d": "310.00",
+      "cuc_bdt": "52.00",
+      "puc_bdt": "52.00",
+      "expiry_date": "2028-01-10"
+    },
+    {
+      "batch_no": "SQ-2026-515",
+      "brand_name": "Cef-3 200mg",
+      "generic_name": "Cefixime 200mg",
+      "supplier_name": "Square Pharma",
+      "stock_quantity": 40,
+      "usl_30d": "180.00",
+      "cuc_bdt": "285.00",
+      "puc_bdt": "260.00",
+      "expiry_date": "2027-09-01"
+    },
+    {
+      "batch_no": "IC-2026-602",
+      "brand_name": "Pantonix 20mg",
+      "generic_name": "Pantoprazole 20mg",
+      "supplier_name": "Incepta Pharma",
+      "stock_quantity": 380,
+      "usl_30d": "150.00",
+      "cuc_bdt": "49.00",
+      "puc_bdt": "49.00",
+      "expiry_date": "2027-01-18"
+    },
+    {
+      "batch_no": "BX-2026-718",
+      "brand_name": "Azithrocin 500mg",
+      "generic_name": "Azithromycin 500mg",
+      "supplier_name": "Beximco Pharma",
+      "stock_quantity": 210,
+      "usl_30d": "95.00",
+      "cuc_bdt": "195.00",
+      "puc_bdt": "180.00",
+      "expiry_date": "2027-01-25"
+    },
+    {
+      "batch_no": "IC-2026-805",
+      "brand_name": "Lantus SoloStar 100IU",
+      "generic_name": "Insulin Glargine",
+      "supplier_name": "Incepta Pharma",
+      "stock_quantity": 18,
+      "usl_30d": "75.00",
+      "cuc_bdt": "820.00",
+      "puc_bdt": "760.00",
+      "expiry_date": "2027-02-05"
+    },
+    {
+      "batch_no": "SQ-2026-901",
+      "brand_name": "Tory 90mg",
+      "generic_name": "Etoricoxib 90mg",
+      "supplier_name": "Square Pharma",
+      "stock_quantity": 340,
+      "usl_30d": "4.00",
+      "cuc_bdt": "110.00",
+      "puc_bdt": "110.00",
+      "expiry_date": "2027-08-14"
+    },
+    {
+      "batch_no": "RN-2026-955",
+      "brand_name": "Rolac 10mg",
+      "generic_name": "Ketorolac 10mg",
+      "supplier_name": "Renata Limited",
+      "stock_quantity": 290,
+      "usl_30d": "2.00",
+      "cuc_bdt": "85.00",
+      "puc_bdt": "85.00",
+      "expiry_date": "2027-02-02"
+    },
+    {
+      "batch_no": "BX-2026-990",
+      "brand_name": "Monas 10mg",
+      "generic_name": "Montelukast 10mg",
+      "supplier_name": "Beximco Pharma",
+      "stock_quantity": 55,
+      "usl_30d": "240.00",
+      "cuc_bdt": "145.00",
+      "puc_bdt": "135.00",
+      "expiry_date": "2028-03-22"
+    },
+    {
+      "batch_no": "SQ-2026-101",
+      "brand_name": "Fexo 120mg",
+      "generic_name": "Fexofenadine 120mg",
+      "supplier_name": "Square Pharma",
+      "stock_quantity": 260,
+      "usl_30d": "110.00",
+      "cuc_bdt": "78.00",
+      "puc_bdt": "78.00",
+      "expiry_date": "2028-05-10"
+    }
+  ]

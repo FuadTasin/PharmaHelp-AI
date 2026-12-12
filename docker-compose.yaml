@@ -1,0 +1,83 @@
+services:
+  backend:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
+    container_name: pharmahelp-api
+    ports:
+      - "7002:8000"
+    env_file:
+      - .env
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      EMBEDDING_URL: http://embedder:80
+    volumes:
+      - ./Backend/app:/app/app
+      - ./Backend/alembic:/app/alembic
+      - ./Backend/alembic.ini:/app/alembic.ini
+      - ./Backend/scripts:/app/scripts
+    depends_on:
+      db:
+        condition: service_healthy
+      embedder:
+        condition: service_started
+    command: >
+      uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    restart: unless-stopped
+
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: pharmahelp-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "5434:5432"
+    volumes:
+      - pharmahelp-db-data:/var/lib/postgresql/data
+      - ./Backend/scripts/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  embedder:
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.9.4
+    # No arm64 build exists for this image, so force amd64 (emulated on Apple Silicon).
+    platform: linux/amd64
+    container_name: pharmahelp-embedder
+    restart: unless-stopped
+    command: --model-id unsloth/embeddinggemma-300m
+    ports:
+      - "8090:80"
+    volumes:
+      - pharmahelp-hf-cache:/data
+
+  # Frontend disabled until Frontend/package.json exists.
+  # Uncomment the WHOLE block (including the "frontend:" line) when ready.
+  
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+    container_name: pharmahelp-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:7002
+    volumes:
+      - ./Frontend:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      - backend
+    command: npm run dev -- --hostname 0.0.0.0
+    restart: unless-stopped
+
+volumes:
+  pharmahelp-db-data:
+  pharmahelp-hf-cache:
