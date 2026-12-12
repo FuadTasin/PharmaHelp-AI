@@ -3,6 +3,8 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Bot, FileText, Send, Sparkles, User as UserIcon } from "lucide-react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import Navbar from "@/components/Navbar";
 import { apiFetch } from "@/lib/api";
 import { getToken, getUser } from "@/lib/auth";
@@ -245,13 +247,92 @@ export default function ChatPage() {
                   </div>
                 )}
                 <div
-                  className={`max-w-[80%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+                  className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                     msg.role === "user"
-                      ? "bg-emerald-600 text-white"
+                      ? "whitespace-pre-wrap bg-emerald-600 text-white"
                       : "bg-slate-100 text-slate-800"
                   }`}
                 >
-                  {msg.content}
+                  {msg.role === "user" ? (
+                    msg.content
+                  ) : (
+                    <ReactMarkdown
+                      remarkPlugins={[remarkGfm]}
+                      components={{
+                        h1: ({ children }) => (
+                          <h1 className="mb-2 text-base font-bold text-slate-900">
+                            {children}
+                          </h1>
+                        ),
+                        h2: ({ children }) => (
+                          <h2 className="mb-2 mt-3 text-sm font-bold text-slate-900 first:mt-0">
+                            {children}
+                          </h2>
+                        ),
+                        h3: ({ children }) => (
+                          <h3 className="mb-1.5 mt-2.5 text-sm font-semibold text-slate-900 first:mt-0">
+                            {children}
+                          </h3>
+                        ),
+                        p: ({ children }) => (
+                          <p className="mb-2.5 last:mb-0">{children}</p>
+                        ),
+                        ul: ({ children }) => (
+                          <ul className="mb-2.5 list-disc space-y-1 pl-5 last:mb-0">
+                            {children}
+                          </ul>
+                        ),
+                        ol: ({ children }) => (
+                          <ol className="mb-2.5 list-decimal space-y-2 pl-5 last:mb-0">
+                            {children}
+                          </ol>
+                        ),
+                        li: ({ children }) => (
+                          <li className="leading-relaxed">{children}</li>
+                        ),
+                        strong: ({ children }) => (
+                          <strong className="font-semibold text-slate-900">
+                            {children}
+                          </strong>
+                        ),
+                        blockquote: ({ children }) => (
+                          <blockquote className="my-2 border-l-4 border-emerald-400 bg-emerald-50/60 py-1 pl-3 text-slate-700">
+                            {children}
+                          </blockquote>
+                        ),
+                        hr: () => <hr className="my-3 border-slate-200" />,
+                        code: ({ children }) => (
+                          <code className="rounded bg-white px-1.5 py-0.5 font-mono text-xs font-medium text-emerald-700 ring-1 ring-slate-200">
+                            {children}
+                          </code>
+                        ),
+                        table: ({ children }) => (
+                          <div className="my-2.5 overflow-x-auto rounded-lg border border-slate-200 bg-white">
+                            <table className="w-full border-collapse text-left text-xs">
+                              {children}
+                            </table>
+                          </div>
+                        ),
+                        thead: ({ children }) => (
+                          <thead className="bg-slate-50 text-slate-700">
+                            {children}
+                          </thead>
+                        ),
+                        th: ({ children }) => (
+                          <th className="whitespace-nowrap border-b border-slate-200 px-3 py-2 font-semibold">
+                            {children}
+                          </th>
+                        ),
+                        td: ({ children }) => (
+                          <td className="border-b border-slate-100 px-3 py-2 align-top">
+                            {children}
+                          </td>
+                        ),
+                      }}
+                    >
+                      {msg.content}
+                    </ReactMarkdown>
+                  )}
                 </div>
                 {msg.role === "user" && (
                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-200 text-slate-700">
