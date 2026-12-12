@@ -16,6 +16,7 @@ interface ChatResponse {
   reply?: string;
   response?: string;
   answer?: string;
+  content?: string;
   message?: string;
   conversation_id?: string;
 }
@@ -71,20 +72,24 @@ export default function ChatPage() {
     const trimmed = text.trim();
     if (!trimmed || sending) return;
 
+    const userMessage: ChatMessage = { role: "user", content: trimmed };
+    const conversationHistory = [...messages.slice(1), userMessage];
+
     setError(null);
     setInput("");
-    setMessages((prev) => [...prev, { role: "user", content: trimmed }]);
+    setMessages((prev) => [...prev, userMessage]);
     setSending(true);
 
     try {
       const data = await apiFetch<ChatResponse>("/chat", {
         method: "POST",
-        body: JSON.stringify({ message: trimmed }),
+        body: JSON.stringify({ messages: conversationHistory }),
       });
       const replyText =
         data.reply ||
         data.response ||
         data.answer ||
+        data.content ||
         data.message ||
         JSON.stringify(data, null, 2);
 

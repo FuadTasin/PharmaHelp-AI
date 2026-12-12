@@ -143,4 +143,4 @@ Contributions are welcome. Please open an issue to discuss major changes, then s
 
 ## License
 
-Distributed under the **[Md. Fuad Hasan Tasin]** license. See `LICENSE` for details.
+Distributed under the **Md. Fuad Hasan Tasin** license. See `LICENSE` for details.
